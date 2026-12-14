@@ -10,387 +10,38 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
-    <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
-      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-    </style>
-    <style>
-      :root{
-        --navy:#152A44; --navy-deep:#0D1B2E; --navy-soft:#1E3A5C;
-        --gold:#C39A3F; --gold-soft:#E3C77E; --gold-pale:#F5EAD3;
-        --teal:#1C8C99; --teal-deep:#146B76; --teal-pale:#E2F1F2;
-        --coral:#DE5F4B; --coral-soft:#EE8A76; --coral-pale:#FAE9E5;
-        --paper:#FAF6EE; --paper-2:#F2EBDC;
-        --ink:#1D2735; --ink-soft:#4C5769;
-        --card:#FFFFFF; --line:#E4DCC8;
-        --bg:var(--paper); --bg-alt:var(--paper-2);
-        --radius:18px;
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#0D1B2E; --bg-alt:#112540;
-          --card:#18304E; --line:#2B4565;
-          --ink:#F3EFE4; --ink-soft:#BCC7D8;
-          --paper-2:#112540;
-          --teal-pale:#14333B; --gold-pale:#33301F; --coral-pale:#3A2723;
-        }
-      }
-      *{ box-sizing:border-box; }
-      html{ scroll-behavior:smooth; }
-      body{
-        margin:0; background:var(--bg); color:var(--ink);
-        font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
-        font-size:17px; line-height:1.6;
-        -webkit-font-smoothing:antialiased;
-      }
-      img, video{ max-width:100%; display:block; }
-      a{ color:var(--teal-deep); }
-      .wrap{ max-width:1180px; margin:0 auto; padding:0 22px; }
-      section{ padding:84px 0; }
-      section.alt{ background:var(--bg-alt); }
-      section.navy{ background:var(--navy); color:#F4F1E8; }
-      section.navy-deep{ background:var(--navy-deep); color:#F4F1E8; }
-
-      /* ---------- Top bar ---------- */
-      .topbar{
-        position:sticky; top:0; z-index:50;
-        background:color-mix(in srgb, var(--paper) 94%, transparent);
-        backdrop-filter:blur(8px);
-        border-bottom:1px solid var(--line);
-      }
-      @media (prefers-color-scheme: dark){
-        .topbar{ background:color-mix(in srgb, var(--navy-deep) 94%, transparent); }
-      }
-      .topbar-in{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:9px 22px; max-width:1180px; margin:0 auto; }
-      .brand{ display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); min-height:44px; }
-      .brand img{ width:44px; height:44px; border-radius:50%; flex:none; }
-      .brand b{ font-weight:900; letter-spacing:.05em; font-size:16.5px; color:var(--navy); line-height:1.05; }
-      @media (prefers-color-scheme: dark){ .brand b{ color:#fff; } }
-      .brand small{ display:block; font-size:10px; letter-spacing:.3em; color:var(--gold); font-weight:800; }
-      nav.main{ margin-left:auto; display:flex; flex-wrap:wrap; gap:2px; align-items:center; }
-      nav.main a{
-        color:var(--ink-soft); text-decoration:none; font-size:14.5px; font-weight:600;
-        padding:9px 10px; border-radius:9px; min-height:38px; display:inline-flex; align-items:center;
-      }
-      nav.main a:hover{ background:var(--paper-2); color:var(--ink); }
-      @media (prefers-color-scheme: dark){ nav.main a:hover{ background:var(--navy-soft); } }
-      nav.main a.cta{
-        background:var(--navy); color:#fff; padding:10px 16px; border-radius:999px; margin-left:8px; font-weight:700;
-      }
-      nav.main a.cta:hover{ background:var(--teal-deep); color:#fff; }
-      section[id], .hero[id]{ scroll-margin-top:84px; }
-      @media (max-width:760px){
-        .topbar{ position:static; }
-        section[id], .hero[id]{ scroll-margin-top:12px; }
-      }
-
-      /* ---------- Type ---------- */
-      h1,h2,h3{ line-height:1.12; margin:0; letter-spacing:-.015em; }
-      h2{ font-size:clamp(30px, 4.6vw, 46px); font-weight:900; margin-bottom:14px; }
-      h3{ font-size:21px; font-weight:800; }
-      .kicker{
-        display:inline-flex; align-items:center; gap:9px;
-        font-size:13px; font-weight:800; letter-spacing:.22em; text-transform:uppercase;
-        color:var(--teal-deep); margin-bottom:16px;
-      }
-      .kicker::before{ content:""; width:26px; height:3px; background:var(--gold); border-radius:2px; }
-      .on-navy .kicker{ color:var(--gold-soft); }
-      .lead{ font-size:clamp(18px,2.2vw,21px); color:var(--ink-soft); max-width:64ch; }
-      .on-navy .lead{ color:#C6CFE2; }
-      .lema{ font-family:"Newsreader", Georgia, serif; font-style:italic; font-weight:600; }
-
-      /* ---------- Buttons ---------- */
-      .btn{
-        display:inline-flex; align-items:center; gap:9px; text-decoration:none;
-        font-weight:700; font-size:16.5px; padding:14px 26px; border-radius:999px; min-height:52px;
-        border:2px solid transparent; cursor:pointer; font-family:inherit;
-      }
-      .btn.primary{ background:var(--navy); color:#fff; }
-      .btn.primary:hover{ background:var(--teal-deep); }
-      .btn.ghost{ border-color:var(--navy); color:var(--navy); background:transparent; }
-      @media (prefers-color-scheme: dark){ .btn.ghost{ border-color:#E8EDF7; color:#E8EDF7; } }
-      .btn.ghost:hover{ border-color:var(--teal); color:var(--teal-deep); }
-      .btn.gold{ background:var(--gold); color:var(--navy-deep); }
-      .btn.gold:hover{ background:var(--gold-soft); }
-
-      /* ---------- Hero ---------- */
-      .hero{ background:var(--paper); padding:56px 0 0; overflow:hidden; text-align:center; }
-      @media (prefers-color-scheme: dark){ .hero{ background:var(--bg); } }
-      .hero-logo{ width:min(400px, 82vw); margin:0 auto; border-radius:24px; }
-      .hero h1{
-        font-family:"Newsreader", Georgia, serif; font-style:italic; font-weight:600;
-        font-size:clamp(30px, 5.2vw, 52px); line-height:1.22; letter-spacing:0;
-        max-width:20em; margin:34px auto 0;
-      }
-      .hero h1 em{ color:var(--teal-deep); }
-      .hero-sub{ font-size:clamp(18px,2.4vw,22px); color:var(--ink-soft); max-width:56ch; margin:20px auto 0; line-height:1.5; }
-      .hero-sub b{ color:var(--ink); }
-      .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:32px 0 8px; }
-      .hero-chips{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:22px 0 46px; }
-      .chip{
-        border:1.5px solid var(--line); background:var(--card); color:var(--ink-soft); border-radius:999px;
-        padding:8px 16px; font-size:14.5px; font-weight:600;
-      }
-      .chip b{ color:var(--teal-deep); font-weight:900; }
-      .hero-img{ border-radius:22px 22px 0 0; overflow:hidden; border:1px solid var(--line); border-bottom:none; text-align:left; }
-      .hero-img img{ width:100%; height:auto; }
-      .hero-img figcaption{ background:var(--navy); color:#C9D3E6; font-size:14px; padding:12px 18px; }
-
-      /* ---------- Generic grids & cards ---------- */
-      .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-      .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-      @media (max-width:860px){ .grid-2,.grid-3{ grid-template-columns:1fr; } }
-      .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
-      .card h3{ margin-bottom:8px; }
-      .card p{ margin:0 0 10px; color:var(--ink-soft); }
-      .card p:last-child{ margin-bottom:0; }
-      .card ul{ margin:8px 0 0; padding-left:20px; color:var(--ink-soft); }
-      .card li{ margin-bottom:6px; }
-      .tag{
-        display:inline-block; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
-        padding:5px 11px; border-radius:999px; margin-bottom:14px; color:#fff;
-      }
-      .tag.teal{ background:var(--teal); } .tag.gold{ background:var(--gold); color:var(--navy-deep); }
-      .tag.coral{ background:var(--coral); } .tag.navy{ background:var(--navy); }
-
-      /* ---------- Model integral ---------- */
-      .dim{ border-radius:var(--radius); padding:28px; color:#fff; }
-      .dim h3{ font-size:24px; letter-spacing:.02em; margin-bottom:10px; }
-      .dim p{ margin:0; color:rgba(255,255,255,.93); }
-      .dim.bio{ background:var(--teal); } .dim.psico{ background:var(--coral); } .dim.social{ background:var(--gold); color:var(--navy-deep); }
-      .dim.social p{ color:rgba(13,27,46,.85); }
-
-      /* ---------- Missió / Visió / Valors ---------- */
-      .mv{ border-radius:var(--radius); padding:34px; }
-      .mv.missio{ background:var(--navy); color:#F4F1E8; }
-      .mv.visio{ background:var(--teal); color:#fff; }
-      .mv .tag{ background:rgba(255,255,255,.18); color:#fff; }
-      .mv p{ font-size:clamp(18px,2.2vw,21.5px); line-height:1.5; margin:0; font-weight:500; }
-      .values{ margin-top:44px; }
-      .value-row{ display:flex; gap:20px; padding:22px 4px; border-bottom:1px solid var(--line); align-items:flex-start; }
-      .value-row:last-child{ border-bottom:none; }
-      .value-num{
-        flex:none; width:46px; height:46px; border-radius:50%;
-        background:var(--gold); color:var(--navy-deep); font-weight:900; font-size:19px;
-        display:grid; place-items:center;
-      }
-      .value-row h3{ margin-bottom:4px; }
-      .value-row p{ margin:0; color:var(--ink-soft); max-width:70ch; }
-
-      /* ---------- Serveis ---------- */
-      .band{
-        background:var(--teal); color:#fff; border-radius:22px; padding:34px;
-        display:flex; gap:26px; align-items:center; flex-wrap:wrap; margin-top:38px;
-      }
-      .band h3{ font-size:clamp(23px,3vw,29px); margin-bottom:8px; }
-      .band p{ margin:0; color:rgba(255,255,255,.93); max-width:58ch; }
-      .band .btn{ margin-left:auto; flex:none; }
-      @media (max-width:760px){ .band .btn{ margin-left:0; } }
-      .svc-group-title{ display:flex; align-items:center; gap:14px; margin:52px 0 20px; }
-      .svc-group-title h3{ font-size:25px; }
-      .svc-group-title .rule{ flex:1; height:2px; background:var(--line); border-radius:2px; }
-      .program{
-        background:var(--card); border:1px solid var(--line); border-radius:22px;
-        padding:32px; margin-bottom:20px;
-      }
-      .program-head{ display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap; margin-bottom:6px; }
-      .program-head .n{
-        flex:none; font-weight:900; font-size:15px; letter-spacing:.1em; color:#fff;
-        background:var(--teal); border-radius:12px; padding:9px 13px; line-height:1;
-      }
-      .program.centres .program-head .n{ background:var(--gold); color:var(--navy-deep); }
-      .program-head h3{ font-size:clamp(22px,3vw,27px); flex:1; min-width:220px; }
-      .program-head .aud{
-        flex:none; font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
-        color:var(--teal-deep); background:var(--teal-pale); border-radius:999px; padding:7px 13px;
-      }
-      .program.centres .aud{ color:#7A5B12; background:var(--gold-pale); }
-      @media (prefers-color-scheme: dark){ .program.centres .aud{ color:var(--gold-soft); } }
-      .program .what{ font-size:17.5px; color:var(--ink-soft); max-width:78ch; margin:10px 0 0; }
-      .program .what b{ color:var(--ink); }
-      .fic-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
-      @media (max-width:860px){ .fic-grid{ grid-template-columns:1fr; } }
-      .fic{ background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:20px; }
-      .fic h4{
-        margin:0 0 8px; font-size:13px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; color:var(--teal-deep);
-      }
-      .program.centres .fic h4{ color:#8A650F; }
-      @media (prefers-color-scheme: dark){ .program.centres .fic h4{ color:var(--gold-soft); } }
-      .fic p{ margin:0; font-size:15.5px; color:var(--ink-soft); }
-      .fic ul{ margin:0; padding-left:18px; font-size:15.5px; color:var(--ink-soft); }
-      .fic li{ margin-bottom:5px; }
-      .program-foot{
-        display:flex; flex-wrap:wrap; gap:10px 30px; margin-top:22px; padding-top:18px;
-        border-top:1px dashed var(--line); font-size:15.5px; color:var(--ink-soft);
-      }
-      .program-foot b{ color:var(--ink); }
-
-      /* ---------- Enfocament ---------- */
-      .steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:36px; }
-      .step{
-        background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16);
-        border-radius:var(--radius); padding:26px 22px;
-      }
-      .step .sn{ font-size:34px; font-weight:900; color:var(--gold-soft); line-height:1; }
-      .step h3{ color:#fff; margin:14px 0 8px; font-size:19px; }
-      .step p{ margin:0; font-size:15px; color:#C6CFE2; }
-
-      /* ---------- Charts (Territori) ---------- */
-      .chart-flex{ display:flex; gap:34px; align-items:center; flex-wrap:wrap; }
-      .donut-box{ flex:none; width:270px; max-width:100%; margin:0 auto; }
-      .legend{ list-style:none; margin:0; padding:0; }
-      .legend li{ display:flex; align-items:baseline; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:16px; }
-      .legend li:last-child{ border-bottom:none; }
-      .dot{ width:13px; height:13px; border-radius:4px; flex:none; position:relative; top:1px; }
-      .legend b{ margin-left:auto; font-weight:900; font-size:18px; }
-      .bars{ margin-top:8px; }
-      .bar-row{ display:grid; grid-template-columns:86px 1fr 58px; align-items:center; gap:12px; margin-bottom:12px; font-size:15px; }
-      .bar-track{ background:var(--paper-2); border-radius:99px; height:16px; overflow:hidden; }
-      @media (prefers-color-scheme: dark){ .bar-track{ background:#22385C; } }
-      .bar-fill{ height:100%; border-radius:99px; }
-      .bar-row b{ font-weight:900; text-align:right; }
-      .big-stat .num{ font-size:clamp(64px,9vw,104px); font-weight:900; color:var(--coral); line-height:.95; letter-spacing:-.03em; }
-      .big-stat p{ color:var(--ink-soft); max-width:36ch; }
-
-      /* ---------- Marc legal ---------- */
-      .legal-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; margin-top:30px; }
-      .legal{
-        background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px;
-        text-decoration:none; color:var(--ink); display:block;
-      }
-      .legal:hover{ border-color:var(--teal); }
-      .legal b{ display:block; font-size:17px; margin-bottom:4px; }
-      .legal span{ font-size:14.5px; color:var(--ink-soft); }
-      .legal .go{ color:var(--teal-deep); font-weight:700; font-size:14px; }
-
-      /* ---------- Espais ---------- */
-      .planta{ border-radius:22px; overflow:hidden; border:1px solid rgba(255,255,255,.2); }
-      .planta img{ width:100%; }
-      .planta figcaption{ background:var(--navy-deep); padding:14px 20px; font-size:15px; color:#C6CFE2; }
-      .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
-      .gallery.gallery-2{ grid-template-columns:1fr 1fr; }
-      @media (max-width:860px){ .gallery, .gallery.gallery-2{ grid-template-columns:1fr; } }
-      .gallery figure{ margin:0; border-radius:var(--radius); overflow:hidden; border:1px solid rgba(255,255,255,.2); background:var(--navy-deep); }
-      .gallery img{ width:100%; aspect-ratio:3/2; object-fit:cover; }
-      .gallery figcaption{ padding:13px 17px; font-size:14.5px; color:#C6CFE2; }
-      .gallery figcaption b{ color:#fff; display:block; font-size:15.5px; }
-      .zones{ display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:14px; margin-top:34px; }
-      .zone{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:20px; }
-      .zone .zn{ font-weight:900; font-size:26px; color:var(--gold-soft); line-height:1; }
-      .zone h4{ margin:9px 0 6px; font-size:17.5px; color:#fff; }
-      .zone p{ margin:0; font-size:14.5px; color:#C6CFE2; }
-      .tour-main{ border-radius:22px; overflow:hidden; border:1px solid rgba(255,255,255,.16); margin-top:22px; background:#000; }
-      .tour-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
-      @media (max-width:860px){ .tour-grid{ grid-template-columns:1fr; } }
-      .tour-item figure{ margin:0; }
-      .tour-item video{ width:100%; border-radius:16px; background:#000; aspect-ratio:16/9; object-fit:cover; }
-      .tour-item figcaption{ color:#C6CFE2; font-size:14.5px; padding-top:9px; }
-      .tour-item figcaption b{ color:#fff; }
-
-      /* ---------- Horaris ---------- */
-      .day{ margin-top:30px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-      .slot{ display:grid; grid-template-columns:170px 1fr; gap:0; background:var(--card); border-bottom:1px solid var(--line); }
-      .slot:last-child{ border-bottom:none; }
-      .slot .when{
-        padding:20px; font-weight:900; font-size:17px; color:#fff; background:var(--navy);
-        display:flex; align-items:center;
-      }
-      .slot .what{ padding:20px 24px; }
-      .slot .what b{ display:block; font-size:17.5px; margin-bottom:3px; }
-      .slot .what p{ margin:0; color:var(--ink-soft); font-size:15.5px; }
-      .slot.teal .when{ background:var(--teal); } .slot.gold .when{ background:var(--gold); color:var(--navy-deep); }
-      .slot.coral .when{ background:var(--coral); } .slot.pause .when{ background:#7A8699; }
-      @media (max-width:640px){ .slot{ grid-template-columns:1fr; } .slot .when{ padding:12px 20px; } }
-
-      /* ---------- Pes de la web completa ---------- */
-      .weight-bar{ display:flex; height:64px; border-radius:14px; overflow:hidden; margin-top:30px; border:1px solid var(--line); }
-      .weight-bar div{ height:100%; }
-      .weight-legend{ list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px 26px; }
-      .weight-legend li{ display:flex; align-items:baseline; gap:10px; font-size:15.5px; padding:8px 0; border-bottom:1px dashed var(--line); }
-      .weight-legend b{ margin-left:auto; font-weight:900; white-space:nowrap; }
-
-      /* ---------- Contacte ---------- */
-      .contact-grid{ display:grid; grid-template-columns:1fr 1.2fr; gap:26px; margin-top:34px; align-items:start; }
-      @media (max-width:860px){ .contact-grid{ grid-template-columns:1fr; } }
-      .cinfo{ display:grid; gap:14px; }
-      .cinfo .card{ padding:22px 24px; }
-      .cinfo h3{ font-size:18px; margin-bottom:5px; }
-      .cinfo p{ margin:0; }
-      form.sol{ background:var(--card); border:1px solid var(--line); border-radius:22px; padding:30px; }
-      form.sol h3{ font-size:23px; margin-bottom:6px; }
-      form.sol > p{ color:var(--ink-soft); margin:0 0 20px; }
-      .frow{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-      @media (max-width:640px){ .frow{ grid-template-columns:1fr; } }
-      .field{ margin-bottom:16px; }
-      .field label{ display:block; font-weight:700; font-size:14.5px; margin-bottom:6px; }
-      .field input, .field select, .field textarea{
-        width:100%; font:inherit; font-size:16px; color:var(--ink);
-        background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:12px 14px;
-      }
-      .field textarea{ min-height:110px; resize:vertical; }
-      .field input:focus, .field select:focus, .field textarea:focus{
-        outline:2px solid var(--teal); outline-offset:1px; border-color:var(--teal);
-      }
-      .sol-out{
-        display:none; margin-top:22px; background:var(--teal-pale); border:1px solid var(--teal);
-        border-radius:14px; padding:20px;
-      }
-      .sol-out.show{ display:block; }
-      .sol-out h4{ margin:0 0 8px; font-size:16px; }
-      .sol-out pre{
-        white-space:pre-wrap; font-family:inherit; font-size:15px; margin:0 0 14px; color:var(--ink);
-      }
-
-      /* ---------- Tancament i peu ---------- */
-      .closing{ text-align:center; }
-      .closing .lema{ font-size:clamp(30px,5.4vw,54px); color:#fff; line-height:1.25; max-width:20em; margin:0 auto; }
-      .closing .lema em{ color:var(--gold-soft); font-style:italic; }
-      .closing p{ color:#AEB9CF; margin:26px auto 0; max-width:52ch; }
-      footer{ background:var(--navy-deep); color:#93A3BE; font-size:14.5px; padding:44px 0 48px; }
-      .foot-grid{ display:flex; gap:30px; flex-wrap:wrap; align-items:flex-start; }
-      .foot-brand{ display:flex; gap:14px; align-items:center; }
-      .foot-brand img{ width:58px; height:58px; border-radius:50%; flex:none; }
-      .foot-brand b{ color:#fff; font-size:17px; letter-spacing:.05em; display:block; line-height:1.1; }
-      .foot-brand small{ letter-spacing:.28em; color:var(--gold-soft); font-weight:700; font-size:10.5px; }
-      footer nav{ display:flex; flex-wrap:wrap; gap:6px 20px; margin-left:auto; }
-      footer nav a{ color:#C9D3E6; text-decoration:none; font-weight:600; }
-      footer nav a:hover{ color:#fff; }
-      .foot-line{ border-top:1px solid rgba(255,255,255,.14); margin-top:30px; padding-top:20px; display:flex; flex-wrap:wrap; gap:8px 26px; justify-content:space-between; }
-
-      @media (prefers-reduced-motion: reduce){
-        html{ scroll-behavior:auto; }
-      }
-    </style>
+    <link rel="stylesheet" href="assets/site.css" />
   </head>
   <body>
     <header class="topbar">
       <div class="topbar-in">
-        <a class="brand" href="#inici" aria-label="NEXHUMAN INTEGRAL — inici">
+        <a class="brand" href="index.html" aria-label="NEXHUMAN INTEGRAL — inici">
           <img src="assets/logo-simbol.webp" alt="" />
           <span><b>NEXHUMAN</b><small>INTEGRAL</small></span>
         </a>
-        <nav class="main" aria-label="Seccions de la web">
-          <a href="#qui-som">Qui som</a>
-          <a href="#serveis">Serveis</a>
-          <a href="#enfocament">L'enfocament</a>
-          <a href="#territori">El territori</a>
-          <a href="#seu">La seu</a>
-          <a href="#equip">Equip</a>
-          <a href="#horaris">Horaris</a>
-          <a class="cta" href="#contacte">Demana una primera conversa</a>
+        <nav class="main" aria-label="Pàgines de la web">
+          <a href="index.html" class="active" aria-current="page">Inici</a>
+          <a href="qui-som.html">Qui som</a>
+          <a href="serveis.html">Serveis</a>
+          <a href="enfocament.html">L'enfocament</a>
+          <a href="territori.html">El territori</a>
+          <a href="seu.html">La seu</a>
+          <a href="recursos.html">Recursos</a>
+          <a href="equip.html">Equip</a>
+          <a class="cta" href="contacte.html">Demana una primera conversa</a>
         </nav>
       </div>
     </header>
 
-    <!-- ============ INICI ============ -->
-    <div class="hero" id="inici">
+    <!-- ============ PORTADA ============ -->
+    <div class="hero">
       <div class="wrap">
         <img class="hero-logo" src="assets/logo-nexhuman.webp" alt="Logotip de NEXHUMAN INTEGRAL: un cercle obert en turquesa, daurat i coral que abraça una figura que creix" />
         <h1>«De la pedagogia del dèficit a la <em>pedagogia del talent</em>»</h1>
         <p class="hero-sub"><b>NEXHUMAN INTEGRAL</b> és una fundació que actua com a consultoria pedagògica. Acompanyem <b>famílies i alumnat</b> i assessorem <b>centres educatius</b> per descobrir el talent de cada persona i de cada comunitat, i fer-lo créixer des de la seva singularitat i el seu context.</p>
         <div class="hero-cta">
-          <a class="btn primary" href="#contacte">Demana una primera conversa</a>
-          <a class="btn ghost" href="#serveis">Coneix els serveis</a>
+          <a class="btn primary" href="contacte.html">Demana una primera conversa</a>
+          <a class="btn ghost" href="serveis.html">Coneix els serveis</a>
         </div>
         <div class="hero-chips">
           <span class="chip"><b>7</b> programes de servei</span>
@@ -407,444 +58,97 @@
       </div>
     </div>
 
-    <!-- ============ QUI SOM ============ -->
-    <section class="alt" id="qui-som" aria-labelledby="qui-som-t">
+    <!-- ============ LES SECCIONS, EN RESUM ============ -->
+    <section aria-labelledby="seccions-t">
       <div class="wrap">
-        <span class="kicker">Qui som</span>
-        <h2 id="qui-som-t">Una fundació amb la persona al centre</h2>
-        <p class="lead">Assessorem educativament particulars i institucions per millorar allò que cal millorar, descobrir el talent que hi ha dins de cada persona i de cada centre, i créixer tenint en compte la seva singularitat i el seu context. Treballem des d'un <strong>equip psicopedagògic</strong> i una educació holística, amb atenció propera, tant presencial com digital.</p>
+        <span class="kicker">La web, per parts</span>
+        <h2 id="seccions-t">Cada tema, a la seva pàgina</h2>
+        <p class="lead">Aquesta és la porta d'entrada. Cada targeta resumeix una part de NEXHUMAN INTEGRAL; dins de cada pàgina hi trobaràs tota la informació detallada.</p>
 
-        <div class="grid-2" style="margin-top:34px">
-          <div class="card">
-            <span class="tag teal">Per a qui</span>
-            <h3>Famílies, alumnat i centres</h3>
-            <p>Acompanyem <strong>alumnes i famílies</strong> i assessorem <strong>institucions educatives de l'àmbit formal</strong> — escoles, instituts i universitats — amb qualsevol tipus de finançament: públic, concertat i privat.</p>
-            <p>Amb les famílies, l'objectiu és afavorir la <strong>continuïtat escolar</strong> dels infants i joves; amb els centres, millorar l'educació, la convivència i la participació de tota la comunitat.</p>
-          </div>
-          <div class="card">
-            <span class="tag gold">On som</span>
-            <h3>Seu a Barcelona, amb mobilitat</h3>
-            <p>Una <strong>seu general a Barcelona</strong> concentra l'atenció presencial, i l'equip es mobilitza allà on calgui. El nostre territori d'actuació de referència és el barri de <strong>La Mina</strong>, a Sant Adrià de Besòs.</p>
-            <p>També som digitals: <strong>Instagram, LinkedIn i YouTube</strong> mostren a cada públic el contingut que li és propi.</p>
-          </div>
-        </div>
-
-        <h3 style="margin-top:48px; font-size:26px">El model integral: bio · psico · social</h3>
-        <p class="lead" style="margin-top:10px">No treballem amb capses separades. La persona i la institució són un conjunt de variables que es coordinen de manera intencionada.</p>
-        <div class="grid-3" style="margin-top:20px">
-          <div class="dim bio"><h3>BIO</h3><p><strong>La dimensió biològica.</strong> El cos, la salut i els hàbits: tenir cura del consum i dels hàbits autodestructius que poden afectar la persona i el seu entorn més immediat.</p></div>
-          <div class="dim psico"><h3>PSICO</h3><p><strong>La dimensió psicològica.</strong> El benestar emocional que travessa alumnes i famílies — també la depressió i l'ansietat —, treballat pedagògicament i derivat als serveis sanitaris quan cal atenció clínica.</p></div>
-          <div class="dim social"><h3>SOCIAL</h3><p><strong>La dimensió social i educativa.</strong> El vincle amb l'escola i amb el territori: absentisme, rendiment i participació com a palanques de canvi.</p></div>
-        </div>
-
-        <div class="grid-2" style="margin-top:22px">
-          <div class="mv missio">
-            <span class="tag">Missió</span>
-            <p>«Acompanyar persones, famílies i comunitats educatives des d'una mirada pedagògica integral que posa l'ésser humà al centre, potenciant els talents singulars i millorant els processos educatius i de convivència a través d'un equip multidisciplinari i una atenció propera, tant presencial com digital.»</p>
-          </div>
-          <div class="mv visio">
-            <span class="tag">Visió</span>
-            <p>«Consolidar-se com a consultoria pedagògica de referència en la humanització de l'aprenentatge i el pas d'una pedagogia centrada en el dèficit a una pedagogia del talent, contribuint a una educació més inclusiva, equitativa i connectada amb el benestar integral de les persones.»</p>
-          </div>
-        </div>
-
-        <div class="values">
-          <h3 style="font-size:26px">Els cinc valors</h3>
-          <div class="value-row"><span class="value-num">1</span><div><h3>Pedagogia del talent i inclusió</h3><p>Posar el focus en les fortaleses, la singularitat i l'autonomia de cada persona, eliminant barreres d'aprenentatge i de participació, amb respecte per la diversitat.</p></div></div>
-          <div class="value-row"><span class="value-num">2</span><div><h3>Escolta activa i empatia</h3><p>Iniciar cada procés des de l'escolta, el diàleg i la comprensió del context real, sense etiquetes ni judicis.</p></div></div>
-          <div class="value-row"><span class="value-num">3</span><div><h3>Treball en xarxa i coordinació</h3><p>Cooperar amb famílies, centres educatius i professionals de diferents àmbits per oferir respostes coherents i sostenibles, sense generar dependència.</p></div></div>
-          <div class="value-row"><span class="value-num">4</span><div><h3>Ètica, rigor i compromís social</h3><p>Actuar amb transparència, claredat sobre els límits del servei i consciència de l'impacte social de l'educació.</p></div></div>
-          <div class="value-row"><span class="value-num">5</span><div><h3>Centralitat de la persona i integralitat</h3><p>Entendre cada alumne, família i professional com un tot — pedagògic, emocional, social, biològic, econòmic i normatiu — i no de manera fragmentada.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SERVEIS ============ -->
-    <section id="serveis" aria-labelledby="serveis-t">
-      <div class="wrap">
-        <span class="kicker">Serveis</span>
-        <h2 id="serveis-t">Set programes, una mateixa mirada</h2>
-        <p class="lead">Quatre programes per a famílies i alumnat i tres per a centres educatius. Tots els nostres serveis són <strong>pedagògics</strong>: quan una situació requereix atenció clínica, la derivem als serveis sanitaris. Aquesta és la nostra frontera — i també la nostra identitat.</p>
-
-        <div class="band">
-          <div>
-            <h3>Primera conversa, sense compromís</h3>
-            <p>No saps quin programa encaixa amb el que necessites? Comencem per una primera conversa d'escolta: entenem el teu context, t'expliquem què podem fer — i què no — i et proposem el camí que considerem honest. Sense compromís de continuïtat.</p>
-          </div>
-          <a class="btn gold" href="#contacte">Demana la teva</a>
-        </div>
-
-        <div class="svc-group-title"><h3>Per a famílies i alumnat</h3><span class="rule"></span></div>
-
-        <article class="program">
-          <div class="program-head"><span class="n">F · 01</span><h3>Vinculació i trajectòria escolar</h3><span class="aud">Famílies i alumnat</span></div>
-          <p class="what">Acompanyament educatiu continuat perquè l'alumne <b>es torni a vincular amb la seva trajectòria escolar</b>. Amb la família, analitzem els reptes, els talents i el context de l'alumne, definim objectius compartits i treballem l'organització del temps, els hàbits d'estudi, la responsabilitat i l'autoregulació de l'aprenentatge.</p>
-          <div class="fic-grid">
-            <div class="fic"><h4>A qui s'adreça</h4><p>Alumnes de primària, ESO, batxillerat i FP amb desmotivació, risc d'absentisme o dificultats d'organització, i les seves famílies.</p></div>
-            <div class="fic"><h4>Com treballem</h4><ul><li>Entrevista inicial amb la família i l'alumne</li><li>Pla d'acompanyament amb objectius compartits</li><li>Sessions de suport a l'estudi a la seu</li><li>Revisió mensual amb la família</li></ul></div>
-            <div class="fic"><h4>Què s'aconsegueix</h4><p>Assistència i puntualitat més regulars, hàbits d'estudi propis, autonomia creixent i una relació més serena de la família amb l'escola.</p></div>
-          </div>
-          <div class="program-foot"><span><b>Format:</b> sessions individuals de 60 minuts</span><span><b>Ritme:</b> 1–2 sessions per setmana</span><span><b>Durada orientativa:</b> cicles trimestrals renovables, amb informe de seguiment</span></div>
-        </article>
-
-        <article class="program">
-          <div class="program-head"><span class="n">F · 02</span><h3>Benestar socioemocional</h3><span class="aud">Famílies i alumnat</span></div>
-          <p class="what">Programa de <b>consciència emocional, empatia, cooperació i gestió constructiva dels conflictes</b> escolars. És un servei <b>pedagògic i no clínic</b>: allò que requereix atenció de salut es deriva als serveis sanitaris, i ho diem amb claredat des del primer dia.</p>
-          <div class="fic-grid">
-            <div class="fic"><h4>A qui s'adreça</h4><p>Alumnes que viuen malestar a l'escola, conflictes amb iguals o dificultats per expressar el que senten. També grups classe, a petició del centre.</p></div>
-            <div class="fic"><h4>Com treballem</h4><ul><li>Sessions en petit grup a l'aula-taller, amb el cercle de cadires</li><li>Contes, joc i dinàmiques d'expressió emocional</li><li>Coordinació amb la família i, si cal, amb el centre</li></ul></div>
-            <div class="fic"><h4>Què s'aconsegueix</h4><p>Vocabulari emocional, estratègies de regulació, millor convivència amb els iguals i capacitat de demanar ajuda quan cal.</p></div>
-          </div>
-          <div class="program-foot"><span><b>Format:</b> grups reduïts de 6–10 alumnes</span><span><b>Ritme:</b> 1 sessió setmanal de 60–75 minuts</span><span><b>Durada orientativa:</b> cicles de 8–10 sessions</span></div>
-        </article>
-
-        <article class="program">
-          <div class="program-head"><span class="n">F · 03</span><h3>Orientació i transicions</h3><span class="aud">Famílies i alumnat</span></div>
-          <p class="what">Acompanyem l'<b>exploració d'interessos i talents</b> i els <b>canvis d'etapa o d'itinerari</b>: el pas de l'escola a l'institut, l'elecció d'itinerari a l'ESO, el batxillerat, la formació professional o la represa d'estudis.</p>
-          <div class="fic-grid">
-            <div class="fic"><h4>A qui s'adreça</h4><p>Alumnes en moments de canvi d'etapa o de decisió d'itinerari, i les seves famílies.</p></div>
-            <div class="fic"><h4>Com treballem</h4><ul><li>Entrevistes d'exploració d'interessos i talents</li><li>Mapa d'opcions reals, amb els seus requisits</li><li>Pla de transició acordat amb la família i amb el centre d'origen i de destí</li></ul></div>
-            <div class="fic"><h4>Què s'aconsegueix</h4><p>Decisions informades i pròpies, transicions viscudes amb seguretat i continuïtat en la trajectòria escolar.</p></div>
-          </div>
-          <div class="program-foot"><span><b>Format:</b> sessions individuals i familiars de 60 minuts</span><span><b>Durada orientativa:</b> procés breu de 4–6 sessions, amb sessió de tancament i document d'itinerari</span></div>
-        </article>
-
-        <article class="program">
-          <div class="program-head"><span class="n">F · 04</span><h3>Família–escola</h3><span class="aud">Famílies</span></div>
-          <p class="what">Fem de <b>pont entre la família i el centre educatiu</b>: preparem reunions, ajudem a entendre informes i avaluacions, coordinem objectius educatius compartits i oferim tallers i grups de famílies sobre estudi, autonomia, lectura i educació emocional.</p>
-          <div class="fic-grid">
-            <div class="fic"><h4>A qui s'adreça</h4><p>Famílies que volen participar més i millor en l'escolaritat dels seus fills i filles, i entendre què els demana l'escola.</p></div>
-            <div class="fic"><h4>Com treballem</h4><ul><li>Sessions individuals de preparació de reunions amb el centre</li><li>Acompanyament en la lectura d'informes i avaluacions</li><li>Tallers mensuals en grup, els dimecres a la tarda</li></ul></div>
-            <div class="fic"><h4>Què s'aconsegueix</h4><p>Famílies segures davant del centre, acords clars i compartits, i una comunicació fluida entre la família i l'escola.</p></div>
-          </div>
-          <div class="program-foot"><span><b>Format:</b> sessions individuals de 60 minuts segons necessitat</span><span><b>Tallers:</b> grups de famílies, sessions de 90 minuts</span></div>
-        </article>
-
-        <div class="svc-group-title"><h3>Per a centres i institucions educatives</h3><span class="rule"></span></div>
-
-        <article class="program centres">
-          <div class="program-head"><span class="n">C · 01</span><h3>Diagnosi i millora</h3><span class="aud">Centres educatius</span></div>
-          <p class="what"><b>Diagnosi pedagògica</b> del centre — estructura, fortaleses, convivència i talent de tot l'equip — i <b>disseny, revisió i avaluació</b> de projectes educatius i plans de millora, amb acompanyament en l'aplicació.</p>
-          <div class="fic-grid">
-            <div class="fic"><h4>A qui s'adreça</h4><p>Equips directius d'escoles, instituts i altres centres educatius de l'àmbit formal.</p></div>
-            <div class="fic"><h4>Com treballem</h4><ul><li>Escolta a la comunitat: direcció, docents, famílies i alumnat</li><li>Anàlisi documental i d'indicadors del centre</li><li>Informe de diagnosi amb prioritats i pla de millora</li><li>Acompanyament de l'aplicació i la valoració</li></ul></div>
-            <div class="fic"><h4>Què s'aconsegueix</h4><p>Una foto real i compartida del centre, prioritats clares i millores aplicades i avaluades, no només escrites.</p></div>
-          </div>
-          <div class="program-foot"><span><b>Format:</b> projecte per fases, amb sessions a la seu i al centre</span><span><b>Durada orientativa:</b> un trimestre o un curs escolar, segons l'abast</span></div>
-        </article>
-
-        <article class="program centres">
-          <div class="program-head"><span class="n">C · 02</span><h3>Inclusió i professorat</h3><span class="aud">Centres educatius</span></div>
-          <p class="what">Suport a la <b>inclusió</b> — suports, ajustos curriculars i materials accessibles segons els criteris del centre — i <b>acompanyament del professorat</b> en metodologies, gestió de l'aula i coordinació docent.</p>
-          <div class="fic-grid">
-            <div class="fic"><h4>A qui s'adreça</h4><p>Centres que volen avançar cap a un sistema educatiu inclusiu, i docents que busquen acompanyament pràctic i proper.</p></div>
-            <div class="fic"><h4>Com treballem</h4><ul><li>Observació i co-disseny a l'aula</li><li>Formació en centre i mentoria entre iguals</li><li>Revisió conjunta de materials i criteris d'accessibilitat</li></ul></div>
-            <div class="fic"><h4>Què s'aconsegueix</h4><p>Aules més accessibles, professorat amb eines pròpies i menys barreres per a l'aprenentatge i la participació.</p></div>
-          </div>
-          <div class="program-foot"><span><b>Format:</b> cicles de formació i acompanyament, sessions de 90 minuts</span><span><b>Durada orientativa:</b> un trimestre, amb treball entre sessions</span></div>
-        </article>
-
-        <article class="program centres">
-          <div class="program-head"><span class="n">C · 03</span><h3>Convivència i xarxa</h3><span class="aud">Centres educatius</span></div>
-          <p class="what"><b>Mediació pedagògica</b>, implicació de les famílies i <b>connexió del centre amb el seu entorn</b>: entitats, serveis i recursos del territori que poden sostenir la comunitat educativa.</p>
-          <div class="fic-grid">
-            <div class="fic"><h4>A qui s'adreça</h4><p>Centres que volen millorar la convivència i obrir-se a la seva comunitat i al seu barri.</p></div>
-            <div class="fic"><h4>Com treballem</h4><ul><li>Diagnosi de convivència amb la comunitat educativa</li><li>Protocols i cercles de diàleg per tractar els conflictes</li><li>Pla de participació de famílies</li><li>Mapa de recursos del territori i acords de col·laboració</li></ul></div>
-            <div class="fic"><h4>Què s'aconsegueix</h4><p>Conflictes tractats a temps, famílies presents en la vida del centre i una escola connectada amb el seu territori.</p></div>
-          </div>
-          <div class="program-foot"><span><b>Format:</b> projecte amb sessions de treball amb l'equip impulsor del centre</span><span><b>Durada orientativa:</b> un trimestre, renovable per curs</span></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ L'ENFOCAMENT ============ -->
-    <section class="navy on-navy" id="enfocament" aria-labelledby="enfocament-t">
-      <div class="wrap">
-        <span class="kicker">L'enfocament</span>
-        <h2 id="enfocament-t">Com treballem: cinc passos</h2>
-        <p class="lead">Sigui una família o sigui un centre sencer, el recorregut és el mateix. No hi ha receptes fetes: hi ha un mètode, i el mètode comença escoltant.</p>
-        <div class="steps">
-          <div class="step"><span class="sn">1</span><h3>Escolta</h3><p>Tot comença amb una primera conversa: escoltem, entenem el context real i fixem què preocupa de veritat, abans de parlar de dificultats.</p></div>
-          <div class="step"><span class="sn">2</span><h3>Diagnosi compartida</h3><p>Analitzem necessitats, fortaleses i barreres amb la persona, la família o la comunitat educativa. La diagnosi es comparteix: ningú no rep una etiqueta.</p></div>
-          <div class="step"><span class="sn">3</span><h3>Pla d'acompanyament</h3><p>Dissenyem un pla amb objectius compartits, accions concretes i un calendari realista, ajustat al programa i a la singularitat de cada cas.</p></div>
-          <div class="step"><span class="sn">4</span><h3>Treball en xarxa</h3><p>Coordinem famílies, centres i professionals dels àmbits bio, psico i social perquè la resposta sigui coherent i no fragmentada.</p></div>
-          <div class="step"><span class="sn">5</span><h3>Avaluació i millora</h3><p>Revisem l'evolució amb fitxes de seguiment i informes de valoració, i ajustem el pla. L'objectiu final és l'autonomia, no la dependència.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EL TERRITORI ============ -->
-    <section id="territori" aria-labelledby="territori-t">
-      <div class="wrap">
-        <span class="kicker">El territori</span>
-        <h2 id="territori-t">La Mina: el nostre context d'actuació</h2>
-        <p class="lead">La Mina, a Sant Adrià de Besòs, va néixer com a resposta al barraquisme de Barcelona: la construcció ràpida va fer que el barraquisme passés d'horitzontal a <strong>vertical</strong> — edificis, però amb condicions precàries i d'exclusió. Des dels anys vuitanta, el consum i el comerç de l'heroïna van deixar una ferida que encara ordena bona part de la vida del barri: addiccions, delinqüència, conflictes de convivència i economia submergida. Entendre aquest origen és entendre per què hi som i com hi treballem.</p>
-
-        <div class="grid-2" style="margin-top:40px">
-          <div class="card">
-            <h3>Origen de la població</h3>
-            <p style="margin-bottom:18px">Dades del padró de l'Ajuntament de Sant Adrià de Besòs.</p>
-            <div class="chart-flex">
-              <div class="donut-box">
-                <svg viewBox="0 0 200 200" role="img" aria-label="Gràfic circular: 65,3 % de població de Catalunya, 19 % de la resta d'Espanya i 15,7 % de població immigrada">
-                  <circle cx="100" cy="100" r="84" fill="none" stroke="#E9E2D2" stroke-width="26" />
-                  <circle cx="100" cy="100" r="84" fill="none" stroke="#1C8C99" stroke-width="26"
-                          stroke-dasharray="344.6 527.8" transform="rotate(-90 100 100)" />
-                  <circle cx="100" cy="100" r="84" fill="none" stroke="#C39A3F" stroke-width="26"
-                          stroke-dasharray="100.3 527.8" stroke-dashoffset="-344.6" transform="rotate(-90 100 100)" />
-                  <circle cx="100" cy="100" r="84" fill="none" stroke="#DE5F4B" stroke-width="26"
-                          stroke-dasharray="82.9 527.8" stroke-dashoffset="-444.9" transform="rotate(-90 100 100)" />
-                  <text x="100" y="96" text-anchor="middle" font-size="21" font-weight="900" fill="currentColor">La Mina</text>
-                  <text x="100" y="117" text-anchor="middle" font-size="11" fill="#8A93A5">origen de la població</text>
-                </svg>
-              </div>
-              <ul class="legend" style="flex:1; min-width:220px">
-                <li><span class="dot" style="background:#1C8C99"></span>Catalunya<b>65,3 %</b></li>
-                <li><span class="dot" style="background:#C39A3F"></span>Resta d'Espanya<b>19 %</b></li>
-                <li><span class="dot" style="background:#DE5F4B"></span>Població immigrada<b>15,7 %</b></li>
-              </ul>
+        <div class="cards">
+          <article class="scard">
+            <div class="media icon teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/><path d="M12 2.2v1.4M19.5 12h-1.6"/></svg>
             </div>
-            <h3 style="margin-top:28px; font-size:18px">D'on ve la població immigrada</h3>
-            <div class="bars">
-              <div class="bar-row"><span>Àsia</span><div class="bar-track"><div class="bar-fill" style="width:100%; background:#1C8C99"></div></div><b>40 %</b></div>
-              <div class="bar-row"><span>Europa</span><div class="bar-track"><div class="bar-fill" style="width:58%; background:#C39A3F"></div></div><b>23,2 %</b></div>
-              <div class="bar-row"><span>Amèrica</span><div class="bar-track"><div class="bar-fill" style="width:53.5%; background:#DE5F4B"></div></div><b>21,4 %</b></div>
-              <div class="bar-row"><span>Àfrica</span><div class="bar-track"><div class="bar-fill" style="width:37.5%; background:#152A44"></div></div><b>15 %</b></div>
+            <div class="body">
+              <span class="kicker">Qui som</span>
+              <h3>Una fundació amb la persona al centre</h3>
+              <p>Què és NEXHUMAN INTEGRAL, el model integral bio-psico-social, la missió, la visió i els cinc valors que ordenen tot el que fem.</p>
+              <a class="more" href="qui-som.html">Veure'n més →</a>
             </div>
-            <p>Un barri receptor d'immigració i de multiculturalitat — la població d'origen africà ha crescut del 15,9 % al 21,7 % des del 2019 —, i això transforma les relacions, la forma de vida i el vincle amb l'educació.</p>
-          </div>
-          <div>
-            <div class="card big-stat">
-              <div class="num">62,8 %</div>
-              <p><strong>de l'analfabetisme de tot Sant Adrià de Besòs es concentra a La Mina</strong> (Consorci del Barri de La Mina). Tot i que el barri ha sumat titulats universitaris, la bretxa educativa continua sent la dada que defineix el repte.</p>
+          </article>
+
+          <article class="scard">
+            <div class="media">
+              <img src="assets/barri-rincon.webp" alt="El racó d'estudi del local: una taula amb quaderns, bolígrafs i una làmpada de llum càlida" loading="lazy" />
             </div>
-            <div class="card" style="margin-top:22px">
-              <h3>Absentisme escolar</h3>
-              <p>L'altre gran repte educatiu del barri: una falta de connexió amb el món educatiu que es combina amb l'analfabetisme i amb les dificultats de salut mental — depressió, ansietat i altres diagnòstics — i de drogodependències que recullen el CAP La Mina i el Pla d'acció de salut mental de Sant Adrià.</p>
+            <div class="body">
+              <span class="kicker">Serveis</span>
+              <h3>Set programes, una mateixa mirada</h3>
+              <p>Quatre programes per a famílies i alumnat i tres per a centres educatius, amb la fitxa completa de cadascun: a qui s'adreça, com treballem i què s'aconsegueix.</p>
+              <a class="more" href="serveis.html">Veure'n més →</a>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <h3 style="margin-top:48px; font-size:26px">Les necessitats, en el model bio-psico-social</h3>
-        <div class="grid-3" style="margin-top:18px">
-          <div class="dim bio"><h3>BIO</h3><p><strong>Necessitat biològica.</strong> Tenir cura del consum de drogues i dels hàbits autodestructius que poden afectar l'entorn més immediat de la persona.</p></div>
-          <div class="dim psico"><h3>PSICO</h3><p><strong>Necessitat psicològica.</strong> Derivada de la biològica: els problemes de salut mental — depressió, ansietat — que travessen alumnes i famílies.</p></div>
-          <div class="dim social"><h3>SOCIAL</h3><p><strong>Necessitats socials i educatives.</strong> Absentisme escolar, rendiment acadèmic i analfabetisme: el vincle amb l'escola com a palanca de canvi.</p></div>
-        </div>
-
-        <h3 style="margin-top:48px; font-size:26px">El marc legal que ens empara</h3>
-        <p class="lead" style="margin-top:10px">La nostra actuació s'empara en el marc normatiu educatiu vigent, que és també el dels centres amb qui treballem.</p>
-        <div class="legal-grid">
-          <a class="legal" href="https://www.boe.es/buscar/doc.php?id=BOE-A-2020-17264" target="_blank" rel="noopener"><b>LOMLOE — Llei orgànica 3/2020</b><span>Modifica la Llei orgànica 2/2006 d'educació. BOE núm. 340, 30 de desembre de 2020.</span><br /><span class="go">Llegir al BOE →</span></a>
-          <a class="legal" href="https://educacio.gencat.cat/web/.content/home/departament/normativa/normativa-educacio/lec_12_2009.pdf" target="_blank" rel="noopener"><b>LEC — Llei 12/2009 d'educació</b><span>La llei d'educació de Catalunya. DOGC núm. 5422, 16 de juliol de 2009.</span><br /><span class="go">Llegir el text (PDF) →</span></a>
-          <a class="legal" href="https://www.boe.es/buscar/act.php?id=BOE-A-2003-15896" target="_blank" rel="noopener"><b>Llei 18/2003 de suport a les famílies</b><span>DOGC núm. 3926, 16 de juliol de 2003; BOE núm. 189, 8 d'agost de 2003.</span><br /><span class="go">Llegir al BOE →</span></a>
-          <a class="legal" href="https://cido.diba.cat/legislacio/7322794/decret-1502017-de-17-doctubre-de-latencio-educativa-a-lalumnat-en-el-marc-dun-sistema-educatiu-inclusiu-departament-densenyament" target="_blank" rel="noopener"><b>Decret 150/2017 — sistema educatiu inclusiu</b><span>L'atenció educativa a l'alumnat en el marc d'un sistema educatiu inclusiu, 17 d'octubre de 2017.</span><br /><span class="go">Llegir el decret →</span></a>
-          <a class="legal" href="https://portaljuridic.gencat.cat/ca/document-del-pjur/?documentId=938401" target="_blank" rel="noopener"><b>Decret 175/2022 — educació bàsica</b><span>Ordenació dels ensenyaments de l'educació bàsica, 27 de setembre de 2022.</span><br /><span class="go">Llegir al Portal Jurídic →</span></a>
-          <div class="legal"><b>Protocol comunitari d'absentisme</b><span>Protocol d'àmbit comunitari de prevenció, detecció i intervenció davant situacions d'absentisme. Departament d'Educació, Generalitat de Catalunya.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ LA SEU ============ -->
-    <section class="navy on-navy" id="seu" aria-labelledby="seu-t">
-      <div class="wrap">
-        <span class="kicker">La seu</span>
-        <h2 id="seu-t">Un local senzill, al barri</h2>
-        <p class="lead">Som a peu de carrer a La Mina, entre la fleca i la farmàcia, amb el mural «La Mina vive» a la cantonada. Un local normal, com els del barri: poca cosa, però tot el que cal per escoltar, estudiar i treballar en grup.</p>
-
-        <figure class="planta" style="margin:36px 0 0">
-          <img src="assets/barri-exterior.webp" alt="Exterior del local de NEXHUMAN INTEGRAL a La Mina: façana a peu de carrer amb el rètol de la fundació, la fleca i la farmàcia al costat i el mural «La Mina vive»" loading="lazy" />
-          <figcaption><strong>El local, des del carrer.</strong> A peu de carrer, sense barreres: entres com qui entra a qualsevol botiga del barri.</figcaption>
-        </figure>
-
-        <div class="gallery gallery-2">
-          <figure>
-            <img src="assets/barri-interior.webp" alt="Interior senzill del local: cercle de cadires de fusta amb coixins dels colors de la marca, pissarra i prestatgeria amb materials" loading="lazy" />
-            <figcaption><b>Dins del local</b>El cercle de cadires, la pissarra i la prestatgeria: aquí fem els tallers i les trobades en grup.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/barri-rincon.webp" alt="Racó d'estudi senzill: una taula amb quaderns, bolígrafs i una làmpada de llum càlida" loading="lazy" />
-            <figcaption><b>El racó d'estudi</b>Una taula, quaderns i una llum càlida per seure a fer deures i organitzar-se amb calma.</figcaption>
-          </figure>
-        </div>
-
-        <h3 style="margin-top:44px; font-size:24px; color:#fff">Els espais del local</h3>
-        <p style="color:#C6CFE2; max-width:62ch; margin-top:8px">Vuit usos en un sol local senzill. No són sales grans: són racons i moments del mateix espai, pensats per al que s'hi fa cada dia.</p>
-        <div class="zones">
-          <div class="zone"><span class="zn">1</span><h4>Recepció i acollida</h4><p>L'entrada: saludar, escoltar i entendre què necessita cada família.</p></div>
-          <div class="zone"><span class="zn">2</span><h4>Suport a l'estudi</h4><p>Taules per fer deures, organitzar-se i anar guanyant hàbit i autonomia.</p></div>
-          <div class="zone"><span class="zn">3</span><h4>Aula-taller</h4><p>El cercle de cadires per als tallers i el treball en grup.</p></div>
-          <div class="zone"><span class="zn">4–5</span><h4>Sales d'acompanyament</h4><p>Un racó tranquil per parlar en privat amb alumnes i famílies.</p></div>
-          <div class="zone"><span class="zn">6</span><h4>Sala de coordinació</h4><p>On ens coordinem amb mestres, centres i entitats del barri.</p></div>
-          <div class="zone"><span class="zn">7</span><h4>Despatx d'equip</h4><p>La taula de l'equip per preparar sessions i fer els seguiments.</p></div>
-          <div class="zone"><span class="zn">8</span><h4>Serveis i accessibilitat</h4><p>Lavabo adaptat i pas lliure per a tothom, sense escales a l'entrada.</p></div>
-        </div>
-
-        <h3 style="margin-top:52px; font-size:26px; color:#fff">El recorregut pel local</h3>
-        <p style="color:#C6CFE2; max-width:62ch">Un vídeo curt del local del barri: el carrer, l'entrada i els espais de dins, tal com els troba qui hi ve per primera vegada.</p>
-        <div class="tour-item">
-          <figure class="tour-main">
-            <video controls preload="none" poster="assets/barri-exterior.webp" src="assets/tour-barri.mp4" aria-label="Vídeo del recorregut pel local de NEXHUMAN INTEGRAL al barri de La Mina"></video>
-          </figure>
-          <figcaption><b>El local de La Mina</b> — el recorregut sencer, en mig minut.</figcaption>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EQUIP I ESTRUCTURA ============ -->
-    <section class="alt" id="equip" aria-labelledby="equip-t">
-      <div class="wrap">
-        <span class="kicker">Equip i estructura</span>
-        <h2 id="equip-t">Tres àrees, una sola mirada</h2>
-        <p class="lead">L'estructura orgànica i de govern de NEXHUMAN INTEGRAL reparteix el treball en tres àrees que es coordinen cas a cas: ningú no rep una resposta fragmentada.</p>
-        <div class="grid-3" style="margin-top:30px">
-          <div class="card">
-            <span class="tag teal">Àrea 1</span>
-            <h3>Atenció i Consultoria Pedagògica</h3>
-            <p>L'equip de professionals de l'educació i l'orientació que lidera l'acompanyament a famílies i alumnat i l'assessorament als centres.</p>
-          </div>
-          <div class="card">
-            <span class="tag coral">Àrea 2</span>
-            <h3>Xarxa multidisciplinària col·laboradora</h3>
-            <p>Professionals dels àmbits biològic i de la salut, psicològic, social, econòmic i jurídic educatiu, que intervenen de manera coordinada segons el cas o el projecte.</p>
-          </div>
-          <div class="card">
-            <span class="tag gold">Àrea 3</span>
-            <h3>Digital, Comunicació i Suport Administratiu</h3>
-            <p>Gestiona la web, els formularis i qüestionaris inicials — amb suport d'IA per als primers passos i els infoproductes —, l'agenda, la facturació i la gestió documental.</p>
-          </div>
-        </div>
-
-        <h3 style="margin-top:44px; font-size:26px">Els documents que organitzen la casa</h3>
-        <div class="grid-2" style="margin-top:18px">
-          <div class="card"><h3 style="font-size:18px">Projecte educatiu / institucional</h3><p>Recull la identitat, el marc teòric, els objectius i el catàleg de serveis de NEXHUMAN INTEGRAL.</p></div>
-          <div class="card"><h3 style="font-size:18px">Reglament de règim intern</h3><p>Defineix rols, responsabilitats, normes d'organització interna, confidencialitat i gestió d'incidències.</p></div>
-          <div class="card"><h3 style="font-size:18px">Protocols d'actuació i derivació</h3><p>Procediments clars per a l'acollida, l'escolta inicial, els plans d'acompanyament i millora, i la derivació quan la necessitat supera l'àmbit pedagògic.</p></div>
-          <div class="card"><h3 style="font-size:18px">Protecció de dades, consentiments i acords</h3><p>Consentiments informats, clàusules de confidencialitat i acords de col·laboració amb famílies i centres, amb l'abast i els límits del servei.</p></div>
-          <div class="card"><h3 style="font-size:18px">Memòria anual i fitxes de seguiment</h3><p>Registres d'evolució i informes de valoració per fer avaluació contínua i millora del servei.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ HORARIS ============ -->
-    <section id="horaris" aria-labelledby="horaris-t">
-      <div class="wrap">
-        <span class="kicker">Horaris d'atenció</span>
-        <h2 id="horaris-t">Una jornada amb criteri</h2>
-        <p class="lead">Cada franja s'ajusta a l'activitat que s'hi fa: una entrevista d'acompanyament no dura com una sessió de classe, ni un taller de grup com una consulta individual. Les referències de «Educació a l'hora» i el Pacte per a la Reforma Horària ordenen el dia.</p>
-        <div class="day">
-          <div class="slot teal"><div class="when">10 – 13 h</div><div class="what"><b>Matins de trobada</b><p>Reunions amb famílies i amb els centres: la franja de millor atenció, i no resta classe a l'alumnat.</p></div></div>
-          <div class="slot pause"><div class="when">13 – 14 h</div><div class="what"><b>Pausa protegida</b><p>El migdia es respecta, dins de la franja saludable de 12 a 14 h del Pacte per a la Reforma Horària.</p></div></div>
-          <div class="slot"><div class="when">14 – 16 h</div><div class="what"><b>Tarda de centres i d'equip</b><p>Treball amb els centres i coordinació interna: les tardes permeten als docents coordinar-se i atendre famílies.</p></div></div>
-          <div class="slot gold"><div class="when">16 h</div><div class="what"><b>Acollida i berenar</b><p>L'alumnat arriba de l'escola: un moment d'acollida i berenar abans de posar-s'hi.</p></div></div>
-          <div class="slot coral"><div class="when">16.15 – 17.30 h</div><div class="what"><b>Acompanyament i suport a l'estudi</b><p>Sessions curtes, d'aproximadament una hora, fora de l'horari lectiu, perquè la jornada no s'allargui encara més.</p></div></div>
-          <div class="slot teal"><div class="when">17.30 – 19 h</div><div class="what"><b>Cites per a famílies</b><p>Franja pensada per a la conciliació. I els <strong>dimecres a la tarda</strong>, els tallers de famílies.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ LA WEB COMPLETA ============ -->
-    <section class="alt" id="web-completa" aria-labelledby="web-completa-t">
-      <div class="wrap">
-        <span class="kicker">La web completa</span>
-        <h2 id="web-completa-t">Com es reparteixen els 250–300 MB</h2>
-        <p class="lead">Aquesta versió de la web és lleugera a propòsit, per obrir-se a l'instant. La versió completa — la que es desarà a GitHub — reserva entre 250 i 300 MB, repartits així:</p>
-        <div class="weight-bar" role="img" aria-label="Barra de repartiment dels 300 MB de la web completa: vídeos 90 MB, galeria 60 MB, interactius 50 MB, documents 25 MB, base 25 MB i marge fins a 50 MB">
-          <div style="width:30%; background:#1C8C99"></div>
-          <div style="width:20%; background:#C39A3F"></div>
-          <div style="width:16.7%; background:#DE5F4B"></div>
-          <div style="width:8.3%; background:#152A44"></div>
-          <div style="width:8.3%; background:#7A8699"></div>
-          <div style="width:16.7%; background:repeating-linear-gradient(45deg,#E7DFCB 0 10px,#DCD2B8 10px 20px)"></div>
-        </div>
-        <ul class="weight-legend">
-          <li><span class="dot" style="background:#1C8C99"></span>Vídeo-tour i vídeos de la seu<b>~90 MB</b></li>
-          <li><span class="dot" style="background:#C39A3F"></span>Galeria de renders i imatges en alta qualitat<b>~60 MB</b></li>
-          <li><span class="dot" style="background:#DE5F4B"></span>Recorreguts i materials interactius<b>~50 MB</b></li>
-          <li><span class="dot" style="background:#152A44"></span>Documents i recursos descarregables<b>~25 MB</b></li>
-          <li><span class="dot" style="background:#7A8699"></span>Base de la web: pàgines, textos i gràfics<b>~25 MB</b></li>
-          <li><span class="dot" style="background:#CBBFA0"></span>Marge per créixer<b>~25–50 MB</b></li>
-        </ul>
-        <p style="margin-top:22px; color:var(--ink-soft)">Total previst: <strong>250 MB</strong> de contingut, amb marge fins als <strong>300 MB</strong>.</p>
-      </div>
-    </section>
-
-    <!-- ============ CONTACTE ============ -->
-    <section id="contacte" aria-labelledby="contacte-t">
-      <div class="wrap">
-        <span class="kicker">Contacte</span>
-        <h2 id="contacte-t">Demana una primera conversa</h2>
-        <p class="lead">Explica'ns què necessites — com a família, com a alumne o alumna, o com a centre — i comencem per escoltar. La primera conversa és d'escolta i orientació, sense compromís.</p>
-
-        <div class="contact-grid">
-          <div class="cinfo">
-            <div class="card">
-              <h3>La seu</h3>
-              <p>Seu general a <strong>Barcelona</strong>, amb equip mòbil que es desplaça als centres i al territori.</p>
+          <article class="scard">
+            <div class="media icon navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-4"/><path d="M8 15h4V9"/><path d="M12 9h4V5"/><path d="M16 5h4v3"/></svg>
             </div>
-            <div class="card">
-              <h3>Territori d'actuació</h3>
-              <p><strong>La Mina</strong>, a Sant Adrià de Besòs, és el nostre context de referència; treballem també amb centres de l'àrea de Barcelona.</p>
+            <div class="body">
+              <span class="kicker">L'enfocament</span>
+              <h3>Com treballem: cinc passos</h3>
+              <p>Escolta, diagnosi compartida, pla d'acompanyament, treball en xarxa i avaluació. El mateix recorregut per a una família o per a un centre sencer.</p>
+              <a class="more" href="enfocament.html">Veure'n més →</a>
             </div>
-            <div class="card">
-              <h3>Horari d'atenció</h3>
-              <p>De dilluns a dijous, de 10 a 19 h, segons les <a href="#horaris">franges d'atenció</a>. Els dimecres a la tarda, tallers de famílies.</p>
-            </div>
-            <div class="card">
-              <h3>Segueix-nos</h3>
-              <p>A <strong>Instagram</strong>, <strong>LinkedIn</strong> i <strong>YouTube</strong> compartim l'activitat de la fundació: serveis, tallers i vida de la seu, amb contingut propi per a cada públic.</p>
-            </div>
-          </div>
+          </article>
 
-          <form class="sol" id="sol-form" novalidate>
-            <h3>Sol·licitud de primera conversa</h3>
-            <p>Omple el formulari i et preparem el text de la sol·licitud, llest per copiar i fer-nos arribar.</p>
-            <div class="frow">
-              <div class="field">
-                <label for="f-nom">Nom i cognoms</label>
-                <input id="f-nom" name="nom" type="text" autocomplete="name" required />
-              </div>
-              <div class="field">
-                <label for="f-email">Correu electrònic</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" required />
-              </div>
+          <article class="scard">
+            <div class="media">
+              <img src="assets/barri-exterior.webp" alt="El carrer del local a La Mina, amb el mural «La Mina vive»" loading="lazy" />
             </div>
-            <div class="frow">
-              <div class="field">
-                <label for="f-perfil">Qui ens escriu</label>
-                <select id="f-perfil" name="perfil">
-                  <option>Família</option>
-                  <option>Alumne/a</option>
-                  <option>Centre educatiu</option>
-                  <option>Professional o entitat</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="f-programa">Programa d'interès</label>
-                <select id="f-programa" name="programa">
-                  <option>Encara no ho sé — vull orientació</option>
-                  <option>F·01 · Vinculació i trajectòria escolar</option>
-                  <option>F·02 · Benestar socioemocional</option>
-                  <option>F·03 · Orientació i transicions</option>
-                  <option>F·04 · Família–escola</option>
-                  <option>C·01 · Diagnosi i millora</option>
-                  <option>C·02 · Inclusió i professorat</option>
-                  <option>C·03 · Convivència i xarxa</option>
-                </select>
-              </div>
+            <div class="body">
+              <span class="kicker">El territori</span>
+              <h3>La Mina: el nostre context</h3>
+              <p>L'origen del barri, les seves dades — població, analfabetisme, absentisme —, les tres necessitats del model i el marc legal que empara l'actuació.</p>
+              <a class="more" href="territori.html">Veure'n més →</a>
             </div>
-            <div class="field">
-              <label for="f-missatge">Què necessites?</label>
-              <textarea id="f-missatge" name="missatge" placeholder="Explica'ns breument la teva situació o la del teu centre…"></textarea>
+          </article>
+
+          <article class="scard">
+            <div class="media">
+              <img src="assets/barri-interior.webp" alt="Interior senzill del local: cercle de cadires de fusta, pissarra i prestatgeria amb materials" loading="lazy" />
             </div>
-            <button class="btn primary" type="submit">Prepara la meva sol·licitud</button>
-            <div class="sol-out" id="sol-out" aria-live="polite">
-              <h4>La teva sol·licitud, preparada</h4>
-              <pre id="sol-text"></pre>
-              <button class="btn gold" type="button" id="sol-copy">Copia el missatge</button>
-              <p style="margin:12px 0 0; font-size:14.5px; color:var(--ink-soft)" id="sol-note">Copia el missatge i fes-nos-el arribar pel canal que prefereixis; també pots demanar la primera conversa directament a recepció, en horari d'atenció.</p>
+            <div class="body">
+              <span class="kicker">La seu</span>
+              <h3>Un local senzill, al barri</h3>
+              <p>La façana, l'interior amb el cercle de cadires, el racó d'estudi, els vuit espais del local explicats un a un i el vídeo del recorregut.</p>
+              <a class="more" href="seu.html">Entra →</a>
             </div>
-          </form>
+          </article>
+
+          <article class="scard">
+            <div class="media icon coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10 12 14.5 16.5 10"/><path d="M4 17.5V20a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20v-2.5"/></svg>
+            </div>
+            <div class="body">
+              <span class="kicker">Recursos gratuïts</span>
+              <h3>Guies per descarregar i compartir</h3>
+              <p>Sis guies gratuïtes de la fundació per a famílies, alumnat i centres: acompanyar l'estudi, hàbits, benestar, transicions, absentisme i convivència.</p>
+              <a class="more" href="recursos.html">Veure'n més →</a>
+            </div>
+          </article>
+
+          <article class="scard">
+            <div class="media icon gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.2 19.4c.9-3.1 3-4.7 5.8-4.7s4.9 1.6 5.8 4.7"/><path d="M15.5 5.4a3.2 3.2 0 0 1 0 5.9M17.8 14.9c1.6.7 2.6 2.1 3.1 4.2"/></svg>
+            </div>
+            <div class="body">
+              <span class="kicker">Equip i horaris</span>
+              <h3>Tres àrees, una sola mirada</h3>
+              <p>Les tres àrees de l'estructura, els documents que organitzen la casa i els horaris d'atenció complets, franja a franja.</p>
+              <a class="more" href="equip.html">Veure'n més →</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -854,7 +158,7 @@
       <div class="wrap">
         <h2 id="tancament-t" class="lema">«De la pedagogia del dèficit<br />a la <em>pedagogia del talent</em>»</h2>
         <p>Cada persona i cada centre tenen un talent per descobrir. A NEXHUMAN INTEGRAL hi posem l'escolta, el mètode i l'espai perquè creixi.</p>
-        <div style="margin-top:30px"><a class="btn gold" href="#contacte">Demana una primera conversa</a></div>
+        <div style="margin-top:30px"><a class="btn gold" href="contacte.html">Demana una primera conversa</a></div>
       </div>
     </section>
 
@@ -866,14 +170,14 @@
             <span><b>NEXHUMAN</b><small>INTEGRAL</small></span>
           </div>
           <nav aria-label="Peu de pàgina">
-            <a href="#qui-som">Qui som</a>
-            <a href="#serveis">Serveis</a>
-            <a href="#enfocament">L'enfocament</a>
-            <a href="#territori">El territori</a>
-            <a href="#seu">La seu</a>
-            <a href="#equip">Equip</a>
-            <a href="#horaris">Horaris</a>
-            <a href="#contacte">Contacte</a>
+            <a href="qui-som.html">Qui som</a>
+            <a href="serveis.html">Serveis</a>
+            <a href="enfocament.html">L'enfocament</a>
+            <a href="territori.html">El territori</a>
+            <a href="seu.html">La seu</a>
+            <a href="recursos.html">Recursos</a>
+          <a href="equip.html">Equip</a>
+            <a href="contacte.html">Contacte</a>
           </nav>
         </div>
         <div class="foot-line">
@@ -882,58 +186,5 @@
         </div>
       </div>
     </footer>
-
-    <script>
-      (function () {
-        var form = document.getElementById('sol-form');
-        var out = document.getElementById('sol-out');
-        var text = document.getElementById('sol-text');
-        var copyBtn = document.getElementById('sol-copy');
-        var note = document.getElementById('sol-note');
-        var lastMessage = '';
-        form.addEventListener('submit', function (ev) {
-          ev.preventDefault();
-          var nom = document.getElementById('f-nom').value.trim();
-          var email = document.getElementById('f-email').value.trim();
-          var perfil = document.getElementById('f-perfil').value;
-          var programa = document.getElementById('f-programa').value;
-          var missatge = document.getElementById('f-missatge').value.trim();
-          if (!nom || !email) {
-            note.textContent = 'Falten el nom o el correu electrònic: completa’ls i torna-ho a provar.';
-            out.classList.add('show');
-            text.textContent = '';
-            return;
-          }
-          lastMessage =
-            'Sol·licitud de primera conversa — NEXHUMAN INTEGRAL\n' +
-            'Nom: ' + nom + '\n' +
-            'Correu: ' + email + '\n' +
-            'Perfil: ' + perfil + '\n' +
-            'Programa d’interès: ' + programa + '\n' +
-            'Missatge: ' + (missatge || '—');
-          text.textContent = lastMessage;
-          note.textContent = 'Copia el missatge i fes-nos-el arribar pel canal que prefereixis; també pots demanar la primera conversa directament a recepció, en horari d’atenció.';
-          out.classList.add('show');
-          out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-        copyBtn.addEventListener('click', function () {
-          if (!lastMessage) return;
-          function done() { copyBtn.textContent = 'Missatge copiat ✓'; }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(lastMessage).then(done, function () {
-              copyBtn.textContent = 'Selecciona el text i copia’l manualment';
-            });
-          } else {
-            var r = document.createRange();
-            r.selectNodeContents(text);
-            var sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(r);
-            try { document.execCommand('copy'); done(); }
-            catch (e) { copyBtn.textContent = 'Selecciona el text i copia’l manualment'; }
-          }
-        });
-      })();
-    </script>
   </body>
 </html>
