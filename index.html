@@ -268,7 +268,8 @@
       .planta img{ width:100%; }
       .planta figcaption{ background:var(--navy-deep); padding:14px 20px; font-size:15px; color:#C6CFE2; }
       .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
-      @media (max-width:860px){ .gallery{ grid-template-columns:1fr; } }
+      .gallery.gallery-2{ grid-template-columns:1fr 1fr; }
+      @media (max-width:860px){ .gallery, .gallery.gallery-2{ grid-template-columns:1fr; } }
       .gallery figure{ margin:0; border-radius:var(--radius); overflow:hidden; border:1px solid rgba(255,255,255,.2); background:var(--navy-deep); }
       .gallery img{ width:100%; aspect-ratio:3/2; object-fit:cover; }
       .gallery figcaption{ padding:13px 17px; font-size:14.5px; color:#C6CFE2; }
@@ -395,12 +396,12 @@
           <span class="chip"><b>7</b> programes de servei</span>
           <span class="chip">Per a <b>famílies, alumnat i centres</b></span>
           <span class="chip">Model <b>bio · psico · social</b></span>
-          <span class="chip">Seu a <b>Barcelona</b> · territori: <b>La Mina</b></span>
+          <span class="chip">Local a <b>La Mina</b>, Sant Adrià de Besòs</span>
         </div>
         <figure style="margin:0">
           <div class="hero-img">
-            <img src="assets/planta-3d.jpg" alt="Vista 3D isomètrica de la planta completa de la seu de NEXHUMAN INTEGRAL: recepció, suport a l'estudi, aula-taller, sales d'acompanyament, sala de coordinació i despatx d'equip, amb fusta clara, plantes i un pati interior amb un arbre" />
-            <figcaption>La nostra seu: vuit zones pensades des de criteris pedagògics, amb la llum, la fusta i les plantes com a materials d'acollida.</figcaption>
+            <img src="assets/barri-exterior.webp" alt="El local de NEXHUMAN INTEGRAL a peu de carrer a La Mina, amb el rètol de la fundació, la fleca i la farmàcia al costat i el mural «La Mina vive»" />
+            <figcaption>El nostre local a La Mina: a peu de carrer, senzill i obert al barri, on comença cada acompanyament.</figcaption>
           </div>
         </figure>
       </div>
@@ -648,51 +649,44 @@
     <section class="navy on-navy" id="seu" aria-labelledby="seu-t">
       <div class="wrap">
         <span class="kicker">La seu</span>
-        <h2 id="seu-t">Un espai que ja educa</h2>
-        <p class="lead">Llum natural, fusta clara i plantes a tot arreu. Res d'oficines fredes: l'espai és la primera acollida, i està distribuït amb criteris pedagògics en vuit zones.</p>
+        <h2 id="seu-t">Un local senzill, al barri</h2>
+        <p class="lead">Som a peu de carrer a La Mina, entre la fleca i la farmàcia, amb el mural «La Mina vive» a la cantonada. Un local normal, com els del barri: poca cosa, però tot el que cal per escoltar, estudiar i treballar en grup.</p>
 
         <figure class="planta" style="margin:36px 0 0">
-          <img src="assets/planta-3d.jpg" alt="Planta 3D isomètrica completa de la seu de NEXHUMAN INTEGRAL amb les vuit zones al voltant d'un pati interior amb un arbre" loading="lazy" />
-          <figcaption><strong>La planta sencera, en 3D.</strong> Al centre, un pati amb un arbre; al voltant, la recepció, les sales d'acompanyament, el suport a l'estudi, l'aula-taller amb el cercle de cadires, la sala de coordinació i el despatx d'equip.</figcaption>
+          <img src="assets/barri-exterior.webp" alt="Exterior del local de NEXHUMAN INTEGRAL a La Mina: façana a peu de carrer amb el rètol de la fundació, la fleca i la farmàcia al costat i el mural «La Mina vive»" loading="lazy" />
+          <figcaption><strong>El local, des del carrer.</strong> A peu de carrer, sense barreres: entres com qui entra a qualsevol botiga del barri.</figcaption>
         </figure>
 
-        <div class="gallery">
+        <div class="gallery gallery-2">
           <figure>
-            <img src="assets/recepcio.jpg" alt="Recepció i acollida de la seu: mostrador corbat de fusta, sofàs suaus, prestatgeries amb materials i plantes penjants" loading="lazy" />
-            <figcaption><b>Recepció i acollida</b>El primer que troba una família: un lloc acollidor i sense barreres, on ningú no se sent avaluat.</figcaption>
+            <img src="assets/barri-interior.webp" alt="Interior senzill del local: cercle de cadires de fusta amb coixins dels colors de la marca, pissarra i prestatgeria amb materials" loading="lazy" />
+            <figcaption><b>Dins del local</b>El cercle de cadires, la pissarra i la prestatgeria: aquí fem els tallers i les trobades en grup.</figcaption>
           </figure>
           <figure>
-            <img src="assets/aula-taller.jpg" alt="Aula-taller amb cadires de colors formant un cercle, pissarra gran, prestatgeries baixes i molta llum natural" loading="lazy" />
-            <figcaption><b>Aula-taller</b>Mobiliari modular i el cercle de cadires: tothom es veu i tothom es pot expressar.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/sala-acompanyament.jpg" alt="Sala d'acompanyament petita i tranquil·la: dues butaques de bouclé, taula rodona de fusta i llum càlida" loading="lazy" />
-            <figcaption><b>Sala d'acompanyament</b>Confidencialitat i comoditat: només des de la confiança es pot parlar del que preocupa de veritat.</figcaption>
+            <img src="assets/barri-rincon.webp" alt="Racó d'estudi senzill: una taula amb quaderns, bolígrafs i una làmpada de llum càlida" loading="lazy" />
+            <figcaption><b>El racó d'estudi</b>Una taula, quaderns i una llum càlida per seure a fer deures i organitzar-se amb calma.</figcaption>
           </figure>
         </div>
 
+        <h3 style="margin-top:44px; font-size:24px; color:#fff">Els espais del local</h3>
+        <p style="color:#C6CFE2; max-width:62ch; margin-top:8px">Vuit usos en un sol local senzill. No són sales grans: són racons i moments del mateix espai, pensats per al que s'hi fa cada dia.</p>
         <div class="zones">
-          <div class="zone"><span class="zn">1</span><h4>Recepció i acollida</h4><p>Acollidora i sense barreres: aquí comença l'acompanyament. Escoltem, entenem el context i fixem objectius compartits abans de parlar de dificultats.</p></div>
-          <div class="zone"><span class="zn">2</span><h4>Suport a l'estudi</h4><p>Llum natural, silenci i recursos a l'abast — taules, prestatgeries i ordinadors — per treballar organització, hàbits i motivació, i anar guanyant autonomia.</p></div>
-          <div class="zone"><span class="zn">3</span><h4>Aula-taller</h4><p>L'espai dels grups: tallers de famílies i d'alumnat, habilitats socioemocionals i trobades, amb mobiliari modular i cercle de cadires.</p></div>
-          <div class="zone"><span class="zn">4–5</span><h4>Sales d'acompanyament</h4><p>Dues sales petites i tranquil·les per a les converses individuals amb alumnes i famílies, la relació família-centre i l'orientació.</p></div>
-          <div class="zone"><span class="zn">6</span><h4>Sala de coordinació</h4><p>Treball comunitari amb docents, equips directius i entitats del barri: diagnosi, formació del professorat i coordinació amb la xarxa.</p></div>
-          <div class="zone"><span class="zn">7</span><h4>Despatx d'equip</h4><p>On l'equip multidisciplinari prepara, reflexiona, avalua i redacta els informes, amb temps per pensar sense presses.</p></div>
-          <div class="zone"><span class="zn">8</span><h4>Serveis i accessibilitat</h4><p>Lavabos adaptats, magatzem i una petita zona de pausa. L'accessibilitat és una condició de totes les zones, no un afegit.</p></div>
+          <div class="zone"><span class="zn">1</span><h4>Recepció i acollida</h4><p>L'entrada: saludar, escoltar i entendre què necessita cada família.</p></div>
+          <div class="zone"><span class="zn">2</span><h4>Suport a l'estudi</h4><p>Taules per fer deures, organitzar-se i anar guanyant hàbit i autonomia.</p></div>
+          <div class="zone"><span class="zn">3</span><h4>Aula-taller</h4><p>El cercle de cadires per als tallers i el treball en grup.</p></div>
+          <div class="zone"><span class="zn">4–5</span><h4>Sales d'acompanyament</h4><p>Un racó tranquil per parlar en privat amb alumnes i famílies.</p></div>
+          <div class="zone"><span class="zn">6</span><h4>Sala de coordinació</h4><p>On ens coordinem amb mestres, centres i entitats del barri.</p></div>
+          <div class="zone"><span class="zn">7</span><h4>Despatx d'equip</h4><p>La taula de l'equip per preparar sessions i fer els seguiments.</p></div>
+          <div class="zone"><span class="zn">8</span><h4>Serveis i accessibilitat</h4><p>Lavabo adaptat i pas lliure per a tothom, sense escales a l'entrada.</p></div>
         </div>
 
-        <h3 style="margin-top:52px; font-size:26px; color:#fff">El vídeo-tour de la seu</h3>
-        <p style="color:#C6CFE2; max-width:62ch">Recorre la seu en vídeo: primer, el vol complet sobre la planta en 3D; després, cada espai per dins.</p>
+        <h3 style="margin-top:52px; font-size:26px; color:#fff">El recorregut pel local</h3>
+        <p style="color:#C6CFE2; max-width:62ch">Un vídeo curt del local del barri: el carrer, l'entrada i els espais de dins, tal com els troba qui hi ve per primera vegada.</p>
         <div class="tour-item">
           <figure class="tour-main">
-            <video controls preload="none" poster="assets/poster-planta.jpg" src="assets/tour-planta.mp4" aria-label="Vídeo-tour: vol sobre la planta 3D completa de la seu"></video>
+            <video controls preload="none" poster="assets/barri-exterior.webp" src="assets/tour-barri.mp4" aria-label="Vídeo del recorregut pel local de NEXHUMAN INTEGRAL al barri de La Mina"></video>
           </figure>
-          <figcaption><b>La planta sencera</b> — el recorregut complet de la seu en 3D.</figcaption>
-        </div>
-        <div class="tour-grid">
-          <div class="tour-item"><figure><video controls preload="none" poster="assets/poster-recepcio.jpg" src="assets/tour-recepcio.mp4" aria-label="Vídeo-tour de la recepció i acollida"></video><figcaption><b>Recepció i acollida</b> — entrar i sentir-se esperat.</figcaption></figure></div>
-          <div class="tour-item"><figure><video controls preload="none" poster="assets/poster-aula.jpg" src="assets/tour-aula.mp4" aria-label="Vídeo-tour de l'aula-taller"></video><figcaption><b>Aula-taller</b> — el cercle on el grup treballa.</figcaption></figure></div>
-          <div class="tour-item"><figure><video controls preload="none" poster="assets/poster-sala.jpg" src="assets/tour-sala.mp4" aria-label="Vídeo-tour de la sala d'acompanyament"></video><figcaption><b>Sala d'acompanyament</b> — l'espai de la confiança.</figcaption></figure></div>
+          <figcaption><b>El local de La Mina</b> — el recorregut sencer, en mig minut.</figcaption>
         </div>
       </div>
     </section>
