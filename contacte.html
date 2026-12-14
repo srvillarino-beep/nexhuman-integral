@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/logo-simbol.webp" />
+    <title>Contacte — NEXHUMAN INTEGRAL</title>
+    <meta name="description" content="Demana una primera conversa amb NEXHUMAN INTEGRAL: les dades de la fundació i el formulari per preparar la teva sol·licitud." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="index.html" aria-label="NEXHUMAN INTEGRAL — inici">
+          <img src="assets/logo-simbol.webp" alt="" />
+          <span><b>NEXHUMAN</b><small>INTEGRAL</small></span>
+        </a>
+        <nav class="main" aria-label="Pàgines de la web">
+          <a href="index.html">Inici</a>
+          <a href="qui-som.html">Qui som</a>
+          <a href="serveis.html">Serveis</a>
+          <a href="enfocament.html">L'enfocament</a>
+          <a href="territori.html">El territori</a>
+          <a href="seu.html">La seu</a>
+          <a href="recursos.html">Recursos</a>
+          <a href="equip.html">Equip</a>
+          <a class="cta active" href="contacte.html" aria-current="page">Demana una primera conversa</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="page-head">
+      <div class="wrap">
+        <a class="backlink" href="index.html">← Torna a la pàgina principal</a>
+        <span class="kicker">Contacte</span>
+        <h1>Demana una primera conversa</h1>
+        <p class="lead">Explica'ns què necessites — com a família, com a alumne o alumna, o com a centre — i comencem per escoltar. La primera conversa és d'escolta i orientació, sense compromís.</p>
+      </div>
+    </div>
+
+    <section aria-label="Dades de contacte i formulari" style="padding-top:10px">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="cinfo">
+            <div class="card">
+              <h3>La seu</h3>
+              <p>Seu general a <strong>Barcelona</strong>, amb equip mòbil que es desplaça als centres i al territori.</p>
+            </div>
+            <div class="card">
+              <h3>Territori d'actuació</h3>
+              <p><strong>La Mina</strong>, a Sant Adrià de Besòs, és el nostre context de referència; treballem també amb centres de l'àrea de Barcelona.</p>
+            </div>
+            <div class="card">
+              <h3>Horari d'atenció</h3>
+              <p>De dilluns a dijous, de 10 a 19 h, segons les <a href="equip.html#horaris">franges d'atenció</a>. Els dimecres a la tarda, tallers de famílies.</p>
+            </div>
+            <div class="card">
+              <h3>Segueix-nos</h3>
+              <p>A <strong>Instagram</strong>, <strong>LinkedIn</strong> i <strong>YouTube</strong> compartim l'activitat de la fundació: serveis, tallers i vida de la seu, amb contingut propi per a cada públic.</p>
+            </div>
+          </div>
+
+          <form class="sol" id="sol-form" novalidate>
+            <h3>Sol·licitud de primera conversa</h3>
+            <p>Omple el formulari i et preparem el text de la sol·licitud, llest per copiar i fer-nos arribar.</p>
+            <div class="frow">
+              <div class="field">
+                <label for="f-nom">Nom i cognoms</label>
+                <input id="f-nom" name="nom" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="f-email">Correu electrònic</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required />
+              </div>
+            </div>
+            <div class="frow">
+              <div class="field">
+                <label for="f-perfil">Qui ens escriu</label>
+                <select id="f-perfil" name="perfil">
+                  <option>Família</option>
+                  <option>Alumne/a</option>
+                  <option>Centre educatiu</option>
+                  <option>Professional o entitat</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-programa">Programa d'interès</label>
+                <select id="f-programa" name="programa">
+                  <option>Encara no ho sé — vull orientació</option>
+                  <option>F·01 · Vinculació i trajectòria escolar</option>
+                  <option>F·02 · Benestar socioemocional</option>
+                  <option>F·03 · Orientació i transicions</option>
+                  <option>F·04 · Família–escola</option>
+                  <option>C·01 · Diagnosi i millora</option>
+                  <option>C·02 · Inclusió i professorat</option>
+                  <option>C·03 · Convivència i xarxa</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-missatge">Què necessites?</label>
+              <textarea id="f-missatge" name="missatge" placeholder="Explica'ns breument la teva situació o la del teu centre…"></textarea>
+            </div>
+            <button class="btn primary" type="submit">Prepara la meva sol·licitud</button>
+            <div class="sol-out" id="sol-out" aria-live="polite">
+              <h4>La teva sol·licitud, preparada</h4>
+              <pre id="sol-text"></pre>
+              <button class="btn gold" type="button" id="sol-copy">Copia el missatge</button>
+              <p style="margin:12px 0 0; font-size:14.5px; color:var(--ink-soft)" id="sol-note">Copia el missatge i fes-nos-el arribar pel canal que prefereixis; també pots demanar la primera conversa directament a recepció, en horari d'atenció.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <img src="assets/logo-simbol.webp" alt="Símbol de NEXHUMAN INTEGRAL" />
+            <span><b>NEXHUMAN</b><small>INTEGRAL</small></span>
+          </div>
+          <nav aria-label="Peu de pàgina">
+            <a href="index.html">Inici</a>
+            <a href="qui-som.html">Qui som</a>
+            <a href="serveis.html">Serveis</a>
+            <a href="enfocament.html">L'enfocament</a>
+            <a href="territori.html">El territori</a>
+            <a href="seu.html">La seu</a>
+            <a href="recursos.html">Recursos</a>
+            <a href="equip.html">Equip</a>
+            <a href="contacte.html">Contacte</a>
+          </nav>
+        </div>
+        <div class="foot-line">
+          <span>NEXHUMAN INTEGRAL — Fundació · Consultoria pedagògica</span>
+          <span>Seu a Barcelona · Territori d'actuació: La Mina, Sant Adrià de Besòs</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var form = document.getElementById('sol-form');
+        var out = document.getElementById('sol-out');
+        var text = document.getElementById('sol-text');
+        var copyBtn = document.getElementById('sol-copy');
+        var note = document.getElementById('sol-note');
+        var lastMessage = '';
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var nom = document.getElementById('f-nom').value.trim();
+          var email = document.getElementById('f-email').value.trim();
+          var perfil = document.getElementById('f-perfil').value;
+          var programa = document.getElementById('f-programa').value;
+          var missatge = document.getElementById('f-missatge').value.trim();
+          if (!nom || !email) {
+            note.textContent = 'Falten el nom o el correu electrònic: completa’ls i torna-ho a provar.';
+            out.classList.add('show');
+            text.textContent = '';
+            return;
+          }
+          lastMessage =
+            'Sol·licitud de primera conversa — NEXHUMAN INTEGRAL\n' +
+            'Nom: ' + nom + '\n' +
+            'Correu: ' + email + '\n' +
+            'Perfil: ' + perfil + '\n' +
+            'Programa d’interès: ' + programa + '\n' +
+            'Missatge: ' + (missatge || '—');
+          text.textContent = lastMessage;
+          note.textContent = 'Copia el missatge i fes-nos-el arribar pel canal que prefereixis; també pots demanar la primera conversa directament a recepció, en horari d’atenció.';
+          out.classList.add('show');
+          out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        copyBtn.addEventListener('click', function () {
+          if (!lastMessage) return;
+          function done() { copyBtn.textContent = 'Missatge copiat ✓'; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastMessage).then(done, function () {
+              copyBtn.textContent = 'Selecciona el text i copia’l manualment';
+            });
+          } else {
+            var r = document.createRange();
+            r.selectNodeContents(text);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(r);
+            try { document.execCommand('copy'); done(); }
+            catch (e) { copyBtn.textContent = 'Selecciona el text i copia’l manualment'; }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
